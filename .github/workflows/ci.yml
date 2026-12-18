@@ -22,7 +22,7 @@ env:
 jobs:
   typescript:
     name: TypeScript (node${{ matrix.node }})
-    runs-on: [self-hosted, Linux, X64, docker, octor-prd]
+    runs-on: ${{ (github.ref == 'refs/heads/main') && fromJSON('["self-hosted","Linux","X64","docker","octor-prd"]') || fromJSON('["self-hosted","Linux","X64","docker","octor-dev"]') }}
     timeout-minutes: 10
     defaults:
       run:
@@ -46,7 +46,7 @@ jobs:
 
   feishu-benchmark:
     name: Chinese benchmark audit (no models or API)
-    runs-on: [self-hosted, Linux, X64, docker, octor-prd]
+    runs-on: ${{ (github.ref == 'refs/heads/main') && fromJSON('["self-hosted","Linux","X64","docker","octor-prd"]') || fromJSON('["self-hosted","Linux","X64","docker","octor-dev"]') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
 
   test:
     name: tests (py${{ matrix.python }})
-    runs-on: [self-hosted, Linux, X64, docker, octor-prd]
+    runs-on: ${{ (github.ref == 'refs/heads/main') && fromJSON('["self-hosted","Linux","X64","docker","octor-prd"]') || fromJSON('["self-hosted","Linux","X64","docker","octor-dev"]') }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -233,7 +233,7 @@ jobs:
 
   lint:
     name: lint
-    runs-on: [self-hosted, Linux, X64, docker, octor-prd]
+    runs-on: ${{ (github.ref == 'refs/heads/main') && fromJSON('["self-hosted","Linux","X64","docker","octor-prd"]') || fromJSON('["self-hosted","Linux","X64","docker","octor-dev"]') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -248,7 +248,7 @@ jobs:
 
   build:
     name: package
-    runs-on: [self-hosted, Linux, X64, docker, octor-prd]
+    runs-on: ${{ (github.ref == 'refs/heads/main') && fromJSON('["self-hosted","Linux","X64","docker","octor-prd"]') || fromJSON('["self-hosted","Linux","X64","docker","octor-dev"]') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
